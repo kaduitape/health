@@ -1,0 +1,184 @@
+// =============================================================================
+// Buttons, badges, chips, trust indicators
+// =============================================================================
+
+.v-btn {
+  --btn-bg: var(--v-accent);
+  --btn-fg: #fff;
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--v-space-2);
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--v-radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--v-font-sans);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--v-dur-fast) var(--v-ease-out),
+              background var(--v-dur-fast) var(--v-ease-out),
+              box-shadow var(--v-dur-fast) var(--v-ease-out),
+              color var(--v-dur-fast) var(--v-ease-out);
+
+  svg { width: 17px; height: 17px; flex: none; }
+
+  &:hover {
+    --btn-bg: var(--v-accent-hover);
+    color: var(--btn-fg);
+    transform: translateY(-1px);
+    box-shadow: var(--v-shadow-md);
+  }
+
+  &:active { transform: translateY(0) scale(.985); box-shadow: var(--v-shadow-xs); }
+
+  &--secondary {
+    --btn-bg: transparent;
+    --btn-fg: var(--v-text);
+    --btn-border: var(--v-border-strong);
+
+    &:hover {
+      --btn-bg: var(--v-bg-sunken);
+      --btn-fg: var(--v-text);
+      --btn-border: var(--v-border-strong);
+    }
+  }
+
+  &--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--v-accent-text);
+
+    &:hover { --btn-bg: var(--v-accent-soft); --btn-fg: var(--v-accent-text); box-shadow: none; }
+  }
+
+  &--dark {
+    --btn-bg: var(--v-neutral-900);
+    &:hover { --btn-bg: var(--v-neutral-800); }
+  }
+
+  &--light {
+    --btn-bg: #fff;
+    --btn-fg: var(--v-neutral-900);
+    &:hover { --btn-bg: var(--v-neutral-100); --btn-fg: var(--v-neutral-900); }
+  }
+
+  &--lg { padding: 1rem 1.75rem; font-size: 1.05rem; }
+  &--sm { padding: .55rem 1rem; font-size: .85rem; }
+  &--block { width: 100%; }
+}
+
+// -------------------------------------------------------------- badges
+.v-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--v-radius-pill);
+  background: var(--v-accent-soft);
+  color: var(--v-accent-text);
+  font-family: var(--v-font-sans);
+  font-size: var(--v-fs-xs);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg { width: 12px; height: 12px; }
+
+  &--info    { background: var(--v-info-soft);   color: var(--v-info); }
+  &--warn    { background: var(--v-warn-soft);   color: var(--v-warn); }
+  &--danger  { background: var(--v-danger-soft); color: var(--v-danger); }
+  &--neutral { background: var(--v-bg-sunken);   color: var(--v-text-muted); }
+  &--solid   { background: var(--v-accent);      color: #fff; }
+  &--editors { background: var(--v-violet-100);  color: var(--v-violet-500); }
+
+  &--live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    @include motion-safe { animation: v-pulse 1.8s var(--v-ease-in-out) infinite; }
+  }
+}
+
+@keyframes v-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .35; transform: scale(.8); }
+}
+
+// Category chip used on cards and in the topic rail.
+.v-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v-space-2);
+  padding: .5rem .95rem;
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius-pill);
+  background: var(--v-surface);
+  color: var(--v-text-muted);
+  font-size: .875rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: all var(--v-dur-fast) var(--v-ease-out);
+
+  &:hover {
+    border-color: var(--v-accent);
+    color: var(--v-accent-text);
+    background: var(--v-accent-soft);
+    transform: translateY(-1px);
+  }
+
+  &.is-active {
+    background: var(--v-accent);
+    border-color: var(--v-accent);
+    color: #fff;
+  }
+}
+
+// ------------------------------------------------------- trust indicators
+.v-trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v-space-4) var(--v-space-6);
+  padding: var(--v-space-4) 0;
+  font-size: var(--v-fs-sm);
+  color: var(--v-text-muted);
+}
+
+.v-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v-space-2);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--v-accent);
+  }
+
+  strong { color: var(--v-text); font-weight: 600; }
+}
+
+// Small verified-reviewer stamp used next to bylines.
+.v-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--v-fs-xs);
+  font-weight: 700;
+  color: var(--v-info);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  svg { width: 14px; height: 14px; }
+}

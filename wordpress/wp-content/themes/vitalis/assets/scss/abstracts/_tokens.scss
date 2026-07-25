@@ -1,0 +1,222 @@
+// =============================================================================
+// Design tokens — Vitalis Health
+// Single source of truth for colour, type, space, radius, elevation, motion.
+// Exposed as CSS custom properties so components stay themeable at runtime
+// (light / dark / high-contrast) without recompiling.
+// =============================================================================
+
+:root {
+  // ---------------------------------------------------------------- palette
+  // Brand — clinical emerald. Conveys "nutrition + medical", not "wellness fad".
+  --v-brand-50:  #eaf6f1;
+  --v-brand-100: #d0ebe0;
+  --v-brand-200: #a3d7c3;
+  --v-brand-300: #6cbfa1;
+  --v-brand-400: #33a17f;
+  --v-brand-500: #0e7a5f;
+  --v-brand-600: #0b6650;
+  --v-brand-700: #095040;
+  --v-brand-800: #073b2f;
+  --v-brand-900: #04231c;
+
+  // Science blue — used for research, citations, data.
+  --v-azure-50:  #eaf1fd;
+  --v-azure-100: #d3e2fb;
+  --v-azure-300: #86a9ee;
+  --v-azure-500: #1f5fd0;
+  --v-azure-600: #1a4fae;
+  --v-azure-700: #143d87;
+
+  // Neutrals — very slightly green-shifted for warmth against the brand.
+  --v-neutral-0:   #ffffff;
+  --v-neutral-25:  #fbfcfc;
+  --v-neutral-50:  #f6f8f7;
+  --v-neutral-100: #eef2f0;
+  --v-neutral-200: #e1e7e4;
+  --v-neutral-300: #cbd4d0;
+  --v-neutral-400: #9aa8a2;
+  --v-neutral-500: #74837d;
+  --v-neutral-600: #55635e;
+  --v-neutral-700: #3c4844;
+  --v-neutral-800: #26302c;
+  --v-neutral-900: #131a18;
+
+  // Support
+  --v-amber-100: #fdf1dc;
+  --v-amber-500: #c8820c;
+  --v-amber-600: #a76a06;
+  --v-rose-100:  #fbe9e7;
+  --v-rose-500:  #b3261e;
+  --v-violet-100:#efeafc;
+  --v-violet-500:#5b3fc4;
+
+  // --------------------------------------------------------- semantic roles
+  --v-bg:            var(--v-neutral-0);
+  --v-bg-subtle:     var(--v-neutral-50);
+  --v-bg-sunken:     var(--v-neutral-100);
+  --v-surface:       var(--v-neutral-0);
+  --v-surface-alt:   var(--v-neutral-25);
+  --v-surface-invert:#0c1512;
+
+  --v-text:          var(--v-neutral-900);
+  --v-text-muted:    var(--v-neutral-600);
+  --v-text-subtle:   var(--v-neutral-500);
+  --v-text-invert:   var(--v-neutral-0);
+
+  --v-border:        var(--v-neutral-200);
+  --v-border-strong: var(--v-neutral-300);
+
+  --v-accent:        var(--v-brand-500);
+  --v-accent-hover:  var(--v-brand-600);
+  --v-accent-soft:   var(--v-brand-50);
+  --v-accent-text:   var(--v-brand-700);
+
+  --v-info:          var(--v-azure-500);
+  --v-info-soft:     var(--v-azure-50);
+  --v-warn:          var(--v-amber-500);
+  --v-warn-soft:     var(--v-amber-100);
+  --v-danger:        var(--v-rose-500);
+  --v-danger-soft:   var(--v-rose-100);
+
+  --v-focus-ring:    0 0 0 3px rgba(31, 95, 208, .38);
+
+  // ----------------------------------------------------------- typography
+  // Webfonts are progressive enhancement: every stack degrades to a
+  // high-quality system face so first paint never waits on the network.
+  --v-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --v-font-serif: "Newsreader", "Iowan Old Style", "Source Serif 4", "Charter",
+    "Georgia", "Times New Roman", serif;
+  --v-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  // Fluid type scale (minor third at mobile → major third at desktop)
+  --v-fs-xs:      0.75rem;                                    // 12
+  --v-fs-sm:      0.8125rem;                                  // 13
+  --v-fs-base:    1rem;                                       // 16
+  --v-fs-md:      1.0625rem;                                  // 17
+  --v-fs-lg:      clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --v-fs-xl:      clamp(1.3rem, 1.2rem + 0.5vw, 1.5rem);
+  --v-fs-2xl:     clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+  --v-fs-3xl:     clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
+  --v-fs-4xl:     clamp(2.25rem, 1.85rem + 1.9vw, 3.25rem);
+  --v-fs-5xl:     clamp(2.75rem, 2rem + 3.2vw, 4.25rem);
+
+  --v-lh-tight:   1.12;
+  --v-lh-snug:    1.28;
+  --v-lh-normal:  1.55;
+  --v-lh-relaxed: 1.72;
+
+  --v-tracking-tight: -0.022em;
+  --v-tracking-wide:  0.02em;
+  --v-tracking-caps:  0.09em;
+
+  // ---------------------------------------------------------------- space
+  --v-space-1:  0.25rem;
+  --v-space-2:  0.5rem;
+  --v-space-3:  0.75rem;
+  --v-space-4:  1rem;
+  --v-space-5:  1.5rem;
+  --v-space-6:  2rem;
+  --v-space-7:  2.5rem;
+  --v-space-8:  3rem;
+  --v-space-9:  4rem;
+  --v-space-10: 5rem;
+  --v-space-11: 6.5rem;
+
+  // Vertical rhythm between page sections (fluid)
+  --v-section-y: clamp(3.25rem, 2rem + 4vw, 6rem);
+
+  // --------------------------------------------------------------- shape
+  --v-radius-xs: 6px;
+  --v-radius-sm: 10px;
+  --v-radius-md: 14px;
+  --v-radius-lg: 20px;
+  --v-radius-xl: 28px;
+  --v-radius-2xl: 36px;
+  --v-radius-pill: 999px;
+
+  // ----------------------------------------------------------- elevation
+  // Soft, low-contrast, multi-layer — reads as paper, not as a drop shadow.
+  --v-shadow-xs: 0 1px 2px rgba(16, 30, 26, .05);
+  --v-shadow-sm: 0 1px 2px rgba(16, 30, 26, .04), 0 2px 6px rgba(16, 30, 26, .05);
+  --v-shadow-md: 0 2px 4px rgba(16, 30, 26, .04), 0 8px 20px rgba(16, 30, 26, .07);
+  --v-shadow-lg: 0 4px 8px rgba(16, 30, 26, .05), 0 18px 40px rgba(16, 30, 26, .09);
+  --v-shadow-xl: 0 8px 16px rgba(16, 30, 26, .06), 0 32px 64px rgba(16, 30, 26, .12);
+  --v-shadow-ring: inset 0 0 0 1px var(--v-border);
+
+  // Glassmorphism — reserved for the sticky header and floating utilities only.
+  --v-glass-bg: rgba(255, 255, 255, .78);
+  --v-glass-border: rgba(255, 255, 255, .55);
+  --v-glass-blur: saturate(180%) blur(18px);
+
+  // -------------------------------------------------------------- motion
+  --v-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --v-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --v-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --v-dur-fast: 140ms;
+  --v-dur: 240ms;
+  --v-dur-slow: 480ms;
+
+  // --------------------------------------------------------------- layout
+  --v-container-max: 1240px;
+  --v-container-wide: 1440px;
+  --v-measure: 68ch;          // comfortable reading measure for body copy
+  --v-header-h: 68px;
+  --v-z-header: 1000;
+  --v-z-mega: 1010;
+  --v-z-drawer: 1050;
+  --v-z-toast: 1100;
+}
+
+// =============================================================================
+// Dark mode
+// Two entry points: the OS preference, and an explicit user choice persisted
+// on <html data-theme>. The explicit choice always wins in both directions.
+// =============================================================================
+@mixin v-dark-tokens {
+  --v-bg:            #0a100e;
+  --v-bg-subtle:     #0e1614;
+  --v-bg-sunken:     #121b18;
+  --v-surface:       #111a17;
+  --v-surface-alt:   #16211d;
+  --v-surface-invert:#f6f8f7;
+
+  --v-text:          #e8efec;
+  --v-text-muted:    #a8b6b0;
+  --v-text-subtle:   #8b9a94;
+  --v-text-invert:   #0a100e;
+
+  --v-border:        #223029;
+  --v-border-strong: #2f4038;
+
+  --v-accent:        #35c79a;
+  --v-accent-hover:  #57d6b0;
+  --v-accent-soft:   #0f2b23;
+  --v-accent-text:   #7fdcbf;
+
+  --v-info:          #6ba1f5;
+  --v-info-soft:     #10203a;
+  --v-warn:          #e0a53c;
+  --v-warn-soft:     #2c2110;
+  --v-danger:        #f08a80;
+  --v-danger-soft:   #331714;
+
+  --v-focus-ring:    0 0 0 3px rgba(107, 161, 245, .45);
+
+  --v-shadow-xs: 0 1px 2px rgba(0, 0, 0, .4);
+  --v-shadow-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .3);
+  --v-shadow-md: 0 2px 4px rgba(0, 0, 0, .35), 0 8px 20px rgba(0, 0, 0, .38);
+  --v-shadow-lg: 0 4px 8px rgba(0, 0, 0, .38), 0 18px 40px rgba(0, 0, 0, .45);
+  --v-shadow-xl: 0 8px 16px rgba(0, 0, 0, .4), 0 32px 64px rgba(0, 0, 0, .55);
+
+  --v-glass-bg: rgba(14, 22, 20, .74);
+  --v-glass-border: rgba(255, 255, 255, .08);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include v-dark-tokens; }
+}
+
+:root[data-theme="dark"] { @include v-dark-tokens; }

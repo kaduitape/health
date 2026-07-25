@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="product magnesium">
+  <defs>
+    <linearGradient id="bgproductmagnesium" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f5f3"/>
+      <stop offset="1" stop-color="#cfe0d8"/>
+    </linearGradient>
+    <filter id="softproductmagnesium" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="111"/>
+    </filter>
+    <linearGradient id="lightproductmagnesium" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainproductmagnesium">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bgproductmagnesium)"/>
+  <g filter="url(#softproductmagnesium)"><circle cx="572" cy="769" r="416" fill="#0e7a5f" opacity="0.34"/><circle cx="716" cy="661" r="377" fill="#e8eeeb" opacity="0.67"/><circle cx="809" cy="597" r="431" fill="#f1f5f3" opacity="0.75"/><circle cx="612" cy="620" r="360" fill="#cfe0d8" opacity="0.30"/><circle cx="675" cy="618" r="415" fill="#0e7a5f" opacity="0.72"/><circle cx="453" cy="515" r="290" fill="#e8eeeb" opacity="0.48"/></g>
+  <rect width="1000" height="1000" fill="url(#lightproductmagnesium)"/>
+  <g transform="translate(500,500)" opacity=".92">
+      <path d="M-86 -60h172l-14 150a16 16 0 0 1-16 14h-96a16 16 0 0 1-16-14z" fill="rgba(255,255,255,.94)"/>
+      <rect x="-94" y="-86" width="188" height="32" rx="12" fill="rgba(255,255,255,.98)"/>
+      <rect x="-52" y="-24" width="104" height="12" rx="6" fill="#0e7a5f" opacity=".45"/>
+      <rect x="-52" y="4" width="76" height="9" rx="4.5" fill="#0e7a5f" opacity=".3"/>
+      <rect x="-52" y="22" width="88" height="9" rx="4.5" fill="#0e7a5f" opacity=".3"/>
+    </g>
+  <rect width="1000" height="1000" filter="url(#grainproductmagnesium)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

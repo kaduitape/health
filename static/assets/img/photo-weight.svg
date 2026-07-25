@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="photo weight">
+  <defs>
+    <linearGradient id="bgphotoweight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c3d0b"/>
+      <stop offset="1" stop-color="#a76a06"/>
+    </linearGradient>
+    <filter id="softphotoweight" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="83"/>
+    </filter>
+    <linearGradient id="lightphotoweight" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainphotoweight">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgphotoweight)"/>
+  <g filter="url(#softphotoweight)"><circle cx="246" cy="195" r="259" fill="#e0a53c" opacity="0.72"/><circle cx="711" cy="467" r="316" fill="#f5d9a3" opacity="0.72"/><circle cx="1052" cy="588" r="172" fill="#5c3d0b" opacity="0.66"/><circle cx="1011" cy="512" r="533" fill="#a76a06" opacity="0.67"/><circle cx="614" cy="257" r="280" fill="#e0a53c" opacity="0.54"/><circle cx="486" cy="571" r="298" fill="#f5d9a3" opacity="0.68"/></g>
+  <rect width="1200" height="750" fill="url(#lightphotoweight)"/>
+  
+  <rect width="1200" height="750" filter="url(#grainphotoweight)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

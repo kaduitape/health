@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="product blend">
+  <defs>
+    <linearGradient id="bgproductblend" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f5f3"/>
+      <stop offset="1" stop-color="#cfe0d8"/>
+    </linearGradient>
+    <filter id="softproductblend" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="111"/>
+    </filter>
+    <linearGradient id="lightproductblend" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainproductblend">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bgproductblend)"/>
+  <g filter="url(#softproductblend)"><circle cx="562" cy="215" r="175" fill="#0e7a5f" opacity="0.62"/><circle cx="810" cy="188" r="225" fill="#e8eeeb" opacity="0.63"/><circle cx="270" cy="315" r="153" fill="#f1f5f3" opacity="0.58"/><circle cx="367" cy="637" r="312" fill="#cfe0d8" opacity="0.37"/><circle cx="135" cy="252" r="264" fill="#0e7a5f" opacity="0.59"/><circle cx="601" cy="879" r="474" fill="#e8eeeb" opacity="0.61"/></g>
+  <rect width="1000" height="1000" fill="url(#lightproductblend)"/>
+  <g transform="translate(500,500)" opacity=".92">
+      <rect x="-78" y="-70" width="156" height="150" rx="22" fill="rgba(255,255,255,.94)"/>
+      <rect x="-86" y="-96" width="172" height="34" rx="12" fill="rgba(255,255,255,.98)"/>
+      <circle cx="0" cy="6" r="44" fill="#0e7a5f" opacity=".18"/>
+      <path d="M-30 6h60M-30 26h42" stroke="#0e7a5f" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+    </g>
+  <rect width="1000" height="1000" filter="url(#grainproductblend)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

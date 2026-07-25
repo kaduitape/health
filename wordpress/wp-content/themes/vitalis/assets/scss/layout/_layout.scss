@@ -1,0 +1,112 @@
+// =============================================================================
+// Page scaffolding
+// =============================================================================
+
+.v-container      { @include container; }
+.v-container--wide{ @include container(var(--v-container-wide)); }
+.v-container--narrow { @include container(820px); }
+
+.v-section {
+  padding-block: var(--v-section-y);
+
+  &--tight { padding-block: calc(var(--v-section-y) * .6); }
+  &--sunken { background: var(--v-bg-subtle); }
+  &--invert {
+    background: var(--v-surface-invert);
+    color: var(--v-text-invert);
+
+    h1, h2, h3, h4 { color: inherit; }
+    p { color: color-mix(in srgb, currentColor 78%, transparent); }
+  }
+}
+
+.v-site { display: flex; flex-direction: column; min-height: 100vh; }
+.v-main { flex: 1 0 auto; }
+
+// Article shell: sticky TOC rail + body + optional right rail.
+.v-article-grid {
+  display: grid;
+  gap: var(--v-space-7);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--v-space-8);
+  }
+
+  // The third rail only exists when a sidebar is actually rendered — without
+  // :has() support the layout simply stays two-column, which is the safe
+  // fallback rather than a 300px hole beside the article.
+  @media (min-width: 1400px) {
+    &:has(.v-article-aside) {
+      grid-template-columns: 260px minmax(0, 1fr) 300px;
+    }
+  }
+}
+
+.v-article-rail {
+  display: none;
+
+  @media (min-width: 992px) {
+    display: block;
+    position: sticky;
+    top: calc(var(--v-header-h) + var(--v-space-5));
+    align-self: start;
+    max-height: calc(100vh - var(--v-header-h) - var(--v-space-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.v-article-aside {
+  display: none;
+
+  @media (min-width: 1400px) {
+    display: block;
+    position: sticky;
+    top: calc(var(--v-header-h) + var(--v-space-5));
+    align-self: start;
+  }
+}
+
+// Generic responsive card grid used by every listing block.
+.v-grid {
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+
+  &--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  &--4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+}
+
+// Editorial split: one large lead story + stacked secondary stories.
+.v-split {
+  display: grid;
+  gap: var(--v-space-6);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.35fr 1fr;
+    gap: var(--v-space-7);
+  }
+}
+
+.v-stack   { display: flex; flex-direction: column; gap: var(--v-space-5); }
+.v-stack-4 { display: flex; flex-direction: column; gap: var(--v-space-4); }
+.v-row     { display: flex; align-items: center; gap: var(--v-space-3); flex-wrap: wrap; }
+
+// Horizontal scroller for chips / topic rails on small screens.
+.v-scroller {
+  display: flex;
+  gap: var(--v-space-3);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: var(--v-space-2);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+  > * { scroll-snap-align: start; flex: 0 0 auto; }
+}
+
+.v-divider { height: 1px; background: var(--v-border); border: 0; margin: 0; }

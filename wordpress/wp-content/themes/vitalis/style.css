@@ -1,0 +1,19 @@
+/*
+Theme Name:   Vitalis Health
+Theme URI:    https://vitalishealth.com/theme
+Author:       Vitalis Health Editorial Engineering
+Author URI:   https://vitalishealth.com/about
+Description:  Enterprise WordPress theme for evidence-based health, nutrition and supplement publishing. Ships a Bootstrap 5 grid subset, a token-driven design system, complete Schema.org coverage (Article, MedicalWebPage, Review, Product, Person, FAQ, Breadcrumb, Speakable) and a full E-E-A-T editorial layer: author credentials, medical reviewer sign-off, fact-checking status, citation management and transparency disclosures.
+Version:      1.0.0
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 8.0
+License:      GNU General Public License v2 or later
+License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  vitalis
+Tags:         blog, news, magazine, health, editorial, accessibility-ready, block-styles, custom-colors, custom-menu, featured-images, footer-widgets, full-width-template, rtl-language-support, translation-ready, threaded-comments
+
+This file carries the theme header only. All styles are compiled from
+assets/scss/ to assets/css/main.css — see README.md for the build pipeline.
+Do not edit assets/css/main.css by hand; your changes will be overwritten.
+*/

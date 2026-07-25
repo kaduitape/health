@@ -1,0 +1,418 @@
+// =============================================================================
+// Product review components — score, pros/cons, comparison, verdict, CTA
+// Conversion surfaces are designed to read as editorial assessment, never
+// as advertising: evidence first, recommendation last.
+// =============================================================================
+
+.v-score {
+  display: grid;
+  gap: var(--v-space-6);
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding: var(--v-space-6);
+  border-radius: var(--v-radius-xl);
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  box-shadow: var(--v-shadow-md);
+
+  @media (min-width: 768px) { grid-template-columns: 180px minmax(0, 1fr); }
+
+  &__dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 160px;
+    margin-inline: auto;
+
+    svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+
+    circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+
+    .v-score__track { stroke: var(--v-bg-sunken); }
+
+    .v-score__value {
+      stroke: url(#vScoreGradient);
+      stroke-dasharray: var(--dash, 440);
+      stroke-dashoffset: var(--offset, 110);
+      @include motion-safe { transition: stroke-dashoffset 1.2s var(--v-ease-out); }
+    }
+  }
+
+  &__num {
+    position: relative;
+    font-family: var(--v-font-serif);
+    font-size: 2.75rem;
+    font-weight: 650;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+
+    small { font-size: 1rem; color: var(--v-text-subtle); font-weight: 500; }
+  }
+
+  &__label {
+    position: relative;
+    margin-top: 4px;
+    font-size: var(--v-fs-xs);
+    font-weight: 800;
+    letter-spacing: var(--v-tracking-caps);
+    text-transform: uppercase;
+    color: var(--v-accent-text);
+  }
+
+  &__breakdown { display: grid; gap: var(--v-space-4); }
+}
+
+// Individual criterion bar (Efficacy, Purity, Value…).
+.v-criterion {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr 42px;
+  align-items: center;
+  gap: var(--v-space-4);
+  font-size: .925rem;
+
+  &__name { color: var(--v-text-muted); font-weight: 550; }
+
+  &__track {
+    display: block;   // the markup uses <span> so the box must be blockified
+    height: 8px;
+    border-radius: var(--v-radius-pill);
+    background: var(--v-bg-sunken);
+    overflow: hidden;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--v-brand-400), var(--v-brand-600));
+    width: 0;
+    @include motion-safe { transition: width 1s var(--v-ease-out); }
+  }
+
+  &__num {
+    text-align: end;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--v-text);
+  }
+}
+
+// ------------------------------------------------------------- pros / cons
+.v-proscons {
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: 1fr;
+  margin-block: var(--v-space-7);
+
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+
+  &__col {
+    padding: var(--v-space-5);
+    border-radius: var(--v-radius-lg);
+    border: 1px solid var(--v-border);
+    background: var(--v-surface);
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: var(--v-space-2);
+      margin: 0 0 var(--v-space-4);
+      font-family: var(--v-font-sans);
+      font-size: var(--v-fs-base);
+      font-weight: 800;
+      letter-spacing: var(--v-tracking-caps);
+      text-transform: uppercase;
+    }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    li {
+      position: relative;
+      padding-inline-start: var(--v-space-6);
+      margin-bottom: var(--v-space-3);
+      font-size: .975rem;
+      line-height: var(--v-lh-normal);
+
+      &::before {
+        position: absolute;
+        inset-inline-start: 0;
+        top: .05em;
+        font-weight: 800;
+      }
+
+      &:last-child { margin-bottom: 0; }
+    }
+  }
+
+  &__col--pros {
+    background: color-mix(in srgb, var(--v-accent-soft) 55%, var(--v-surface));
+
+    h3 { color: var(--v-accent-text); }
+    li::before { content: "\2713"; color: var(--v-accent); }
+  }
+
+  &__col--cons {
+    background: color-mix(in srgb, var(--v-danger-soft) 45%, var(--v-surface));
+
+    h3 { color: var(--v-danger); }
+    li::before { content: "\2013"; color: var(--v-danger); }
+  }
+}
+
+// ------------------------------------------------------ who should / avoid
+.v-fitfor {
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: 1fr;
+  margin-block: var(--v-space-6);
+
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+
+  &__card {
+    padding: var(--v-space-5);
+    border-radius: var(--v-radius-lg);
+    border: 1px solid var(--v-border);
+
+    h3 {
+      font-family: var(--v-font-sans);
+      font-size: var(--v-fs-base);
+      font-weight: 700;
+      margin-bottom: var(--v-space-3);
+    }
+
+    ul { margin: 0; padding-inline-start: 1.2em; font-size: .95rem; color: var(--v-text-muted); }
+  }
+}
+
+// ------------------------------------------------------- comparison table
+.v-comparison {
+  margin-block: var(--v-space-7);
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius-lg);
+  overflow: hidden;
+  background: var(--v-surface);
+
+  &__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  table { min-width: 720px; font-size: .95rem; }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--v-bg-sunken);
+    padding: var(--v-space-4);
+    text-align: start;
+    font-family: var(--v-font-sans);
+    font-size: var(--v-fs-xs);
+    font-weight: 800;
+    letter-spacing: var(--v-tracking-caps);
+    text-transform: uppercase;
+    color: var(--v-text-muted);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--v-border);
+  }
+
+  tbody td,
+  tbody th {
+    padding: var(--v-space-4);
+    border-bottom: 1px solid var(--v-border);
+    vertical-align: middle;
+    text-align: start;
+    font-weight: 400;
+  }
+
+  tbody tr:last-child td,
+  tbody tr:last-child th { border-bottom: 0; }
+
+  tbody tr { transition: background var(--v-dur-fast) var(--v-ease-out); }
+  tbody tr:hover { background: var(--v-bg-subtle); }
+
+  tbody tr.is-winner {
+    background: color-mix(in srgb, var(--v-accent-soft) 60%, transparent);
+    box-shadow: inset 3px 0 0 var(--v-accent);
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-3);
+    min-width: 210px;
+
+    img {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--v-radius-sm);
+      object-fit: cover;
+      background: var(--v-bg-sunken);
+      flex: none;
+    }
+
+    strong { display: block; font-weight: 650; color: var(--v-text); }
+    span { font-size: var(--v-fs-xs); color: var(--v-text-subtle); }
+  }
+
+  &__score {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    padding: 4px 10px;
+    border-radius: var(--v-radius-sm);
+    background: var(--v-accent-soft);
+    color: var(--v-accent-text);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__note {
+    padding: var(--v-space-3) var(--v-space-4);
+    background: var(--v-bg-subtle);
+    border-top: 1px solid var(--v-border);
+    font-size: var(--v-fs-xs);
+    color: var(--v-text-subtle);
+  }
+}
+
+// Star rating (accessible: the numeric value is always in the DOM).
+.v-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--v-amber-500);
+
+  svg { width: 15px; height: 15px; }
+  span { margin-inline-start: 6px; font-size: var(--v-fs-sm); color: var(--v-text-muted); }
+}
+
+// ------------------------------------------------------------- CTA card
+.v-cta-card {
+  position: relative;
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: 1fr;
+  align-items: center;
+  margin-block: var(--v-space-7);
+  padding: var(--v-space-6);
+  border-radius: var(--v-radius-xl);
+  border: 1px solid var(--v-border);
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--v-accent-soft) 0%, transparent 55%),
+    var(--v-surface);
+  box-shadow: var(--v-shadow-md);
+
+  @media (min-width: 768px) { grid-template-columns: 140px minmax(0, 1fr) auto; }
+
+  &__media {
+    width: 140px;
+    height: 140px;
+    border-radius: var(--v-radius-lg);
+    object-fit: cover;
+    background: var(--v-bg-sunken);
+    margin-inline: auto;
+  }
+
+  &__title { margin: 0 0 var(--v-space-2); font-size: var(--v-fs-xl); }
+  &__desc  { margin: 0 0 var(--v-space-3); color: var(--v-text-muted); font-size: .975rem; }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v-space-3);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+  }
+
+  &__action { display: flex; flex-direction: column; gap: var(--v-space-2); align-items: stretch; }
+
+  &__disclosure {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: var(--v-space-3);
+    border-top: 1px solid var(--v-border);
+    font-size: var(--v-fs-xs);
+    color: var(--v-text-subtle);
+  }
+}
+
+// --------------------------------------------------------- testing block
+.v-testing {
+  margin-block: var(--v-space-7);
+  padding: var(--v-space-6);
+  border-radius: var(--v-radius-lg);
+  border: 1px solid var(--v-border);
+  background: var(--v-bg-subtle);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-3);
+    margin-bottom: var(--v-space-4);
+
+    svg { width: 24px; height: 24px; color: var(--v-accent); }
+    h2, h3 { margin: 0; font-size: var(--v-fs-xl); }
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--v-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    margin-top: var(--v-space-5);
+  }
+
+  &__stat {
+    padding: var(--v-space-4);
+    border-radius: var(--v-radius-md);
+    background: var(--v-surface);
+    border: 1px solid var(--v-border);
+
+    dt { font-size: var(--v-fs-xs); text-transform: uppercase; letter-spacing: var(--v-tracking-caps); color: var(--v-text-subtle); font-weight: 700; }
+    dd { margin: 6px 0 0; font-family: var(--v-font-serif); font-size: var(--v-fs-xl); font-weight: 650; }
+  }
+}
+
+// Verdict panel closing every review.
+.v-verdict {
+  margin-block: var(--v-space-7);
+  padding: var(--v-space-7);
+  border-radius: var(--v-radius-xl);
+  background: var(--v-surface-invert);
+  color: var(--v-text-invert);
+
+  h2 { color: inherit; margin-top: 0; }
+  p { color: color-mix(in srgb, currentColor 80%, transparent); }
+
+  &__rating {
+    display: flex;
+    align-items: baseline;
+    gap: var(--v-space-3);
+    margin-bottom: var(--v-space-4);
+
+    strong { font-family: var(--v-font-serif); font-size: 3rem; line-height: 1; }
+    span { font-size: var(--v-fs-sm); text-transform: uppercase; letter-spacing: var(--v-tracking-caps); opacity: .75; }
+  }
+}
+
+// Price comparison row.
+.v-prices {
+  display: grid;
+  gap: var(--v-space-3);
+  margin-block: var(--v-space-5);
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--v-space-4);
+    padding: var(--v-space-4);
+    border: 1px solid var(--v-border);
+    border-radius: var(--v-radius-md);
+    background: var(--v-surface);
+
+    &:hover { border-color: var(--v-accent); }
+  }
+
+  &__vendor { font-weight: 650; min-width: 140px; }
+  &__price  { font-family: var(--v-font-serif); font-size: var(--v-fs-xl); font-weight: 650; }
+  &__note   { font-size: var(--v-fs-sm); color: var(--v-text-subtle); }
+  &__cta    { margin-inline-start: auto; }
+}

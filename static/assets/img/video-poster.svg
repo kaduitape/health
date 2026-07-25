@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="video poster">
+  <defs>
+    <linearGradient id="bgvideoposter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101c33"/>
+      <stop offset="1" stop-color="#1f3f70"/>
+    </linearGradient>
+    <filter id="softvideoposter" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="100"/>
+    </filter>
+    <linearGradient id="lightvideoposter" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainvideoposter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgvideoposter)"/>
+  <g filter="url(#softvideoposter)"><circle cx="301" cy="99" r="344" fill="#4478c8" opacity="0.62"/><circle cx="745" cy="309" r="503" fill="#67c9b0" opacity="0.71"/><circle cx="869" cy="177" r="642" fill="#101c33" opacity="0.79"/><circle cx="1335" cy="319" r="476" fill="#1f3f70" opacity="0.64"/><circle cx="1139" cy="541" r="579" fill="#4478c8" opacity="0.38"/><circle cx="1280" cy="206" r="707" fill="#67c9b0" opacity="0.65"/></g>
+  <rect width="1600" height="900" fill="url(#lightvideoposter)"/>
+  
+  <rect width="1600" height="900" filter="url(#grainvideoposter)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="photo nutrition">
+  <defs>
+    <linearGradient id="bgphotonutrition" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06302a"/>
+      <stop offset="1" stop-color="#0b6650"/>
+    </linearGradient>
+    <filter id="softphotonutrition" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="83"/>
+    </filter>
+    <linearGradient id="lightphotonutrition" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainphotonutrition">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgphotonutrition)"/>
+  <g filter="url(#softphotonutrition)"><circle cx="644" cy="172" r="392" fill="#5cbf8e" opacity="0.76"/><circle cx="1064" cy="380" r="415" fill="#d7c86a" opacity="0.33"/><circle cx="308" cy="246" r="482" fill="#06302a" opacity="0.71"/><circle cx="321" cy="404" r="454" fill="#0b6650" opacity="0.61"/><circle cx="165" cy="508" r="504" fill="#5cbf8e" opacity="0.38"/><circle cx="825" cy="562" r="282" fill="#d7c86a" opacity="0.45"/></g>
+  <rect width="1200" height="750" fill="url(#lightphotonutrition)"/>
+  
+  <rect width="1200" height="750" filter="url(#grainphotonutrition)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="og default">
+  <defs>
+    <linearGradient id="bgogdefault" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06302a"/>
+      <stop offset="1" stop-color="#0b6650"/>
+    </linearGradient>
+    <filter id="softogdefault" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <linearGradient id="lightogdefault" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainogdefault">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgogdefault)"/>
+  <g filter="url(#softogdefault)"><circle cx="533" cy="528" r="168" fill="#5cbf8e" opacity="0.72"/><circle cx="425" cy="228" r="235" fill="#d7c86a" opacity="0.35"/><circle cx="123" cy="124" r="566" fill="#06302a" opacity="0.63"/><circle cx="1100" cy="220" r="177" fill="#0b6650" opacity="0.47"/><circle cx="576" cy="267" r="324" fill="#5cbf8e" opacity="0.38"/><circle cx="455" cy="173" r="259" fill="#d7c86a" opacity="0.43"/></g>
+  <rect width="1200" height="630" fill="url(#lightogdefault)"/>
+  
+  <rect width="1200" height="630" filter="url(#grainogdefault)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,325 @@
+// =============================================================================
+// Article cards, category tiles, author cards, skeletons
+// =============================================================================
+
+.v-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius-lg);
+  overflow: hidden;
+  transition: transform var(--v-dur) var(--v-ease-out),
+              box-shadow var(--v-dur) var(--v-ease-out),
+              border-color var(--v-dur) var(--v-ease-out);
+
+  &:hover {
+    border-color: var(--v-border-strong);
+    box-shadow: var(--v-shadow-lg);
+
+    @include motion-safe {
+      transform: translateY(-4px);
+      .v-card__media img { transform: scale(1.045); }
+    }
+  }
+
+  &__media {
+    @include media-box("16 / 10");
+
+    img {
+      transition: transform var(--v-dur-slow) var(--v-ease-out);
+    }
+  }
+
+  &__badges {
+    position: absolute;
+    top: var(--v-space-3);
+    inset-inline-start: var(--v-space-3);
+    display: flex;
+    gap: var(--v-space-2);
+    z-index: 2;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--v-space-3);
+    padding: var(--v-space-5);
+  }
+
+  &__cat {
+    @include eyebrow;
+    text-decoration: none;
+    align-self: flex-start;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__title {
+    font-size: var(--v-fs-lg);
+    line-height: 1.32;
+    margin: 0;
+
+    a {
+      color: var(--v-text);
+      text-decoration: none;
+
+      // Full-card click target while keeping the link semantics correct.
+      &::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+      &:hover { color: var(--v-accent-text); }
+    }
+  }
+
+  &__excerpt {
+    margin: 0;
+    font-size: .95rem;
+    color: var(--v-text-muted);
+    @include line-clamp(3);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-3);
+    margin-top: auto;
+    padding-top: var(--v-space-3);
+    border-top: 1px solid var(--v-border);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+  }
+
+  // --- variants ------------------------------------------------------------
+  &--flat { border-color: transparent; box-shadow: none; background: transparent; }
+  &--flat:hover { box-shadow: none; border-color: transparent; }
+
+  &--horizontal {
+    flex-direction: row;
+    align-items: stretch;
+    // Do not stretch to the tallest sibling in a flex column list.
+    height: auto;
+
+    .v-card__media {
+      flex: 0 0 40%;
+      max-width: 200px;
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+
+    .v-card__body { padding: var(--v-space-4); gap: var(--v-space-2); }
+    .v-card__title { font-size: var(--v-fs-base); }
+  }
+
+  &--lead {
+    .v-card__media { aspect-ratio: 3 / 2; }
+    .v-card__title { font-size: var(--v-fs-2xl); line-height: 1.2; }
+    .v-card__excerpt { font-size: 1.05rem; -webkit-line-clamp: 3; }
+    .v-card__body { padding: var(--v-space-6); }
+  }
+
+  &--overlay {
+    .v-card__media { aspect-ratio: 3 / 4; }
+
+    .v-card__body {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 2;
+      background: linear-gradient(to top,
+        rgba(6, 15, 12, .92) 0%,
+        rgba(6, 15, 12, .72) 45%,
+        rgba(6, 15, 12, 0) 100%);
+      padding: var(--v-space-6) var(--v-space-5) var(--v-space-5);
+    }
+
+    .v-card__title a { color: #fff; }
+    .v-card__title a:hover { color: var(--v-brand-200); }
+    .v-card__cat { color: var(--v-brand-200); }
+    .v-card__footer { border-top-color: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .8); }
+  }
+
+  // Numbered ranking card (supplement rankings, best-of lists).
+  &--ranked .v-card__rank {
+    position: absolute;
+    top: var(--v-space-4);
+    inset-inline-end: var(--v-space-4);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--v-neutral-900);
+    color: #fff;
+    font-family: var(--v-font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+}
+
+// A byline that appears inside cards and article headers.
+.v-byline {
+  display: flex;
+  align-items: center;
+  gap: var(--v-space-3);
+  font-size: var(--v-fs-sm);
+  color: var(--v-text-muted);
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex: none;
+    object-fit: cover;
+    background: var(--v-bg-sunken);
+    border: 1px solid var(--v-border);
+  }
+
+  &__name {
+    color: var(--v-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { color: var(--v-accent-text); text-decoration: underline; }
+  }
+
+  &__role { display: block; font-size: var(--v-fs-xs); color: var(--v-text-subtle); }
+
+  &--stacked { align-items: flex-start; }
+  &--sm .v-byline__avatar { width: 26px; height: 26px; }
+}
+
+// ----------------------------------------------------------- category tile
+.v-cat-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v-space-3);
+  padding: var(--v-space-5);
+  border-radius: var(--v-radius-lg);
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform var(--v-dur) var(--v-ease-out),
+              box-shadow var(--v-dur) var(--v-ease-out);
+
+  // Tinted glow that intensifies on hover.
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -40%;
+    inset-inline-end: -30%;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: var(--tile-tint, var(--v-accent-soft));
+    filter: blur(10px);
+    opacity: .55;
+    transition: opacity var(--v-dur) var(--v-ease-out), transform var(--v-dur-slow) var(--v-ease-out);
+  }
+
+  &:hover {
+    box-shadow: var(--v-shadow-lg);
+
+    @include motion-safe { transform: translateY(-4px); }
+    &::before { opacity: .85; transform: scale(1.12); }
+  }
+
+  &__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--v-radius-md);
+    background: var(--tile-icon-bg, var(--v-accent-soft));
+    color: var(--tile-icon-fg, var(--v-accent-text));
+
+    svg { width: 24px; height: 24px; }
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    font-size: var(--v-fs-lg);
+    color: var(--v-text);
+  }
+
+  &__desc {
+    position: relative;
+    margin: 0;
+    font-size: .9rem;
+    color: var(--v-text-muted);
+  }
+
+  &__count {
+    position: relative;
+    margin-top: auto;
+    padding-top: var(--v-space-3);
+    font-size: var(--v-fs-xs);
+    font-weight: 700;
+    letter-spacing: var(--v-tracking-caps);
+    text-transform: uppercase;
+    color: var(--v-text-subtle);
+  }
+}
+
+// -------------------------------------------------------------- expert card
+.v-expert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--v-space-3);
+  padding: var(--v-space-6) var(--v-space-5);
+  @include surface-card;
+  transition: box-shadow var(--v-dur) var(--v-ease-out), transform var(--v-dur) var(--v-ease-out);
+
+  &:hover { box-shadow: var(--v-shadow-lg); @include motion-safe { transform: translateY(-3px); } }
+
+  &__photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--v-surface);
+    box-shadow: 0 0 0 1px var(--v-border), var(--v-shadow-sm);
+  }
+
+  &__name { margin: 0; font-size: var(--v-fs-lg); }
+  &__cred { font-size: var(--v-fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--v-accent-text); }
+  &__bio  { margin: 0; font-size: .9rem; color: var(--v-text-muted); @include line-clamp(3); }
+
+  &__tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+}
+
+// ------------------------------------------------------------- skeletons
+.v-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--v-bg-sunken);
+  border-radius: var(--v-radius-sm);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg,
+      transparent,
+      color-mix(in srgb, var(--v-surface) 70%, transparent),
+      transparent);
+    @include motion-safe { animation: v-shimmer 1.4s infinite; }
+  }
+
+  &--text { height: 12px; margin-bottom: 10px; }
+  &--title { height: 22px; width: 78%; margin-bottom: 14px; }
+  &--media { aspect-ratio: 16 / 10; border-radius: var(--v-radius-md); }
+}
+
+@keyframes v-shimmer {
+  100% { transform: translateX(100%); }
+}

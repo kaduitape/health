@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="photo sleep">
+  <defs>
+    <linearGradient id="bgphotosleep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141d38"/>
+      <stop offset="1" stop-color="#2c2f6b"/>
+    </linearGradient>
+    <filter id="softphotosleep" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="83"/>
+    </filter>
+    <linearGradient id="lightphotosleep" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainphotosleep">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgphotosleep)"/>
+  <g filter="url(#softphotosleep)"><circle cx="335" cy="239" r="363" fill="#5b3fc4" opacity="0.40"/><circle cx="282" cy="238" r="288" fill="#7fb7d8" opacity="0.28"/><circle cx="985" cy="113" r="362" fill="#141d38" opacity="0.40"/><circle cx="369" cy="131" r="320" fill="#2c2f6b" opacity="0.58"/><circle cx="967" cy="641" r="396" fill="#5b3fc4" opacity="0.62"/><circle cx="819" cy="567" r="405" fill="#7fb7d8" opacity="0.47"/></g>
+  <rect width="1200" height="750" fill="url(#lightphotosleep)"/>
+  
+  <rect width="1200" height="750" filter="url(#grainphotosleep)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

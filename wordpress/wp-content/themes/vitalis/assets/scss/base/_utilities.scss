@@ -1,0 +1,134 @@
+// =============================================================================
+// Project utilities & entrance animations
+// (Bootstrap's utility API supplies spacing/display/flex helpers; these cover
+//  the few site-specific cases it does not.)
+// =============================================================================
+
+.v-text-muted   { color: var(--v-text-muted) !important; }
+.v-text-subtle  { color: var(--v-text-subtle) !important; }
+.v-text-accent  { color: var(--v-accent-text) !important; }
+.v-text-center  { text-align: center; }
+.v-measure      { max-width: var(--v-measure); }
+.v-mx-auto      { margin-inline: auto; }
+.v-nowrap       { white-space: nowrap; }
+.v-relative     { position: relative; }
+.v-full-height  { height: 100%; }
+.v-tabular      { font-variant-numeric: tabular-nums; }
+
+.v-bg-subtle  { background: var(--v-bg-subtle); }
+.v-bg-sunken  { background: var(--v-bg-sunken); }
+.v-rounded    { border-radius: var(--v-radius-lg); overflow: hidden; }
+.v-shadow     { box-shadow: var(--v-shadow-md); }
+
+.v-ratio-16x9 { @include media-box("16 / 9"); }
+.v-ratio-4x3  { @include media-box("4 / 3"); }
+.v-ratio-1x1  { @include media-box("1 / 1"); }
+
+// Print: strip chrome, keep the article and its references.
+@media print {
+  .v-header,
+  .v-topbar,
+  .v-footer,
+  .v-newsletter,
+  .v-share,
+  .v-progress,
+  .v-article-rail,
+  .v-article-aside,
+  .v-cta-card,
+  .v-drawer,
+  .v-search { display: none !important; }
+
+  body { font-size: 11pt; background: #fff; color: #000; }
+  .entry-content a::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+}
+
+// -----------------------------------------------------------------------------
+// Scroll-reveal. Elements start hidden ONLY when JS is available, so a
+// no-JS or crawler render always shows fully-visible content.
+// -----------------------------------------------------------------------------
+.js .v-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--v-dur-slow) var(--v-ease-out),
+              transform var(--v-dur-slow) var(--v-ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .v-reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .v-reveal { opacity: 1; transform: none; }
+}
+
+// Fine-grained hover lift used on non-card elements.
+.v-lift {
+  transition: transform var(--v-dur) var(--v-ease-out), box-shadow var(--v-dur) var(--v-ease-out);
+
+  &:hover {
+    @include motion-safe { transform: translateY(-3px); }
+    box-shadow: var(--v-shadow-lg);
+  }
+}
+
+// Animated underline for text links in editorial modules.
+.v-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  text-decoration: none;
+  transition: background-size var(--v-dur) var(--v-ease-out);
+
+  &:hover { background-size: 100% 1px; }
+}
+
+// Back-to-top floating control.
+.v-to-top {
+  position: fixed;
+  inset-block-end: var(--v-space-5);
+  inset-inline-end: var(--v-space-5);
+  z-index: calc(var(--v-z-header) - 1);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  @include glass;
+  box-shadow: var(--v-shadow-lg);
+  color: var(--v-text);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--v-dur) var(--v-ease-out),
+              transform var(--v-dur) var(--v-ease-out),
+              visibility var(--v-dur);
+
+  svg { width: 18px; height: 18px; }
+
+  &.is-visible { opacity: 1; visibility: visible; transform: none; }
+  &:hover { color: var(--v-accent-text); }
+}
+
+// Cookie / affiliate transparency notice.
+.v-notice-bar {
+  position: fixed;
+  inset-block-end: var(--v-space-4);
+  inset-inline-start: var(--v-space-4);
+  inset-inline-end: auto;
+  z-index: var(--v-z-toast);
+  width: min(420px, calc(100vw - var(--v-space-8)));
+  padding: var(--v-space-5);
+  border-radius: var(--v-radius-lg);
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  box-shadow: var(--v-shadow-xl);
+  font-size: .925rem;
+  color: var(--v-text-muted);
+
+  &[hidden] { display: none; }
+
+  p { margin-bottom: var(--v-space-4); }
+
+  &__actions { display: flex; gap: var(--v-space-3); flex-wrap: wrap; }
+}

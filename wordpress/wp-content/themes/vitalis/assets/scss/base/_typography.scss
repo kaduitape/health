@@ -1,0 +1,178 @@
+// =============================================================================
+// Editorial typography
+// =============================================================================
+
+.v-display {
+  font-size: var(--v-fs-5xl);
+  line-height: var(--v-lh-tight);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.v-eyebrow { @include eyebrow; display: inline-block; margin-bottom: var(--v-space-3); }
+
+.v-lede {
+  font-size: var(--v-fs-lg);
+  line-height: var(--v-lh-relaxed);
+  color: var(--v-text-muted);
+  max-width: 62ch;
+}
+
+.v-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--v-space-5);
+  margin-bottom: var(--v-space-6);
+  flex-wrap: wrap;
+
+  h2 { margin-bottom: var(--v-space-2); }
+  p  { margin-bottom: 0; color: var(--v-text-muted); max-width: 56ch; }
+}
+
+.v-section-head__link {
+  font-family: var(--v-font-sans);
+  font-size: var(--v-fs-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v-space-2);
+
+  svg { transition: transform var(--v-dur) var(--v-ease-out); }
+  &:hover svg { transform: translateX(3px); }
+}
+
+.v-meta {
+  font-family: var(--v-font-sans);
+  font-size: var(--v-fs-sm);
+  color: var(--v-text-subtle);
+  letter-spacing: .005em;
+}
+
+.v-kicker {
+  font-family: var(--v-font-sans);
+  font-size: var(--v-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--v-tracking-caps);
+}
+
+// -----------------------------------------------------------------------------
+// Long-form article body. Applied to `.entry-content` so anything the WordPress
+// editor outputs inherits the publication's reading rhythm automatically.
+// -----------------------------------------------------------------------------
+.entry-content {
+  font-size: 1.1875rem;         // 19px — Healthline/Verywell reading size
+  line-height: var(--v-lh-relaxed);
+  color: var(--v-text);
+
+  > * { max-width: var(--v-measure); }
+
+  > .alignwide,
+  > .alignfull,
+  > figure,
+  > .wp-block-table,
+  > .v-callout,
+  > .v-key-takeaways,
+  > .v-summary-box,
+  > .v-comparison,
+  > .v-faq,
+  > .v-cta-card,
+  > .v-proscons,
+  > .v-stat-grid { max-width: none; }
+
+  p { margin-bottom: var(--v-space-5); }
+
+  h2 {
+    font-size: var(--v-fs-2xl);
+    margin-top: var(--v-space-8);
+    margin-bottom: var(--v-space-4);
+    scroll-margin-top: calc(var(--v-header-h) + var(--v-space-6));
+  }
+
+  h3 {
+    font-size: var(--v-fs-xl);
+    margin-top: var(--v-space-6);
+    margin-bottom: var(--v-space-3);
+    scroll-margin-top: calc(var(--v-header-h) + var(--v-space-6));
+  }
+
+  h4 {
+    font-family: var(--v-font-sans);
+    font-size: var(--v-fs-lg);
+    font-weight: 700;
+    margin-top: var(--v-space-5);
+  }
+
+  a:not(.v-btn) {
+    color: var(--v-accent-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--v-accent) 40%, transparent);
+
+    &:hover { text-decoration-color: var(--v-accent); }
+  }
+
+  ul, ol {
+    margin-bottom: var(--v-space-5);
+    padding-inline-start: 1.5em;
+  }
+
+  li { margin-bottom: var(--v-space-3); }
+
+  li::marker { color: var(--v-accent); }
+
+  strong { font-weight: 650; }
+
+  figure {
+    margin: var(--v-space-7) 0;
+
+    img { border-radius: var(--v-radius-md); width: 100%; }
+  }
+
+  figcaption {
+    margin-top: var(--v-space-3);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+    line-height: var(--v-lh-normal);
+  }
+
+  blockquote {
+    margin: var(--v-space-7) 0;
+    padding: var(--v-space-2) 0 var(--v-space-2) var(--v-space-5);
+    border-inline-start: 3px solid var(--v-accent);
+    font-family: var(--v-font-serif);
+    font-size: var(--v-fs-xl);
+    line-height: var(--v-lh-snug);
+    color: var(--v-text);
+
+    cite {
+      display: block;
+      margin-top: var(--v-space-3);
+      font-family: var(--v-font-sans);
+      font-size: var(--v-fs-sm);
+      font-style: normal;
+      color: var(--v-text-subtle);
+    }
+  }
+
+  // Inline citation markers: [1] linking to the references list.
+  .v-cite {
+    font-size: .7em;
+    font-weight: 700;
+    vertical-align: super;
+    line-height: 0;
+    padding: 0 .12em;
+    text-decoration: none;
+    color: var(--v-info);
+
+    &:hover { text-decoration: underline; }
+  }
+
+  // First paragraph gets a slightly larger optical size.
+  > p:first-of-type {
+    font-size: 1.25rem;
+    color: var(--v-text-muted);
+  }
+}

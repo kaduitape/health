@@ -1,0 +1,223 @@
+// =============================================================================
+// Page-level compositions: archives, policy pages, experts, contact, 404
+// =============================================================================
+
+.v-page-hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  background:
+    radial-gradient(80% 140% at 0% 0%, var(--v-accent-soft) 0%, transparent 60%),
+    var(--v-bg-subtle);
+  border-bottom: 1px solid var(--v-border);
+
+  &__inner { @include container; }
+
+  h1 { font-size: var(--v-fs-4xl); margin-bottom: var(--v-space-4); max-width: 20ch; }
+
+  p {
+    font-size: var(--v-fs-lg);
+    color: var(--v-text-muted);
+    max-width: 62ch;
+    margin-bottom: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v-space-4);
+    margin-top: var(--v-space-5);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+  }
+}
+
+// Policy / legal document layout with a sticky mini-nav.
+.v-doc {
+  display: grid;
+  gap: var(--v-space-7);
+  grid-template-columns: 1fr;
+  padding-block: var(--v-section-y);
+
+  @media (min-width: 992px) { grid-template-columns: 250px minmax(0, 1fr); gap: var(--v-space-9); }
+
+  &__body {
+    max-width: var(--v-measure);
+    font-size: 1.0625rem;
+    line-height: var(--v-lh-relaxed);
+
+    h2 {
+      font-size: var(--v-fs-2xl);
+      margin-top: var(--v-space-8);
+      scroll-margin-top: calc(var(--v-header-h) + var(--v-space-6));
+
+      &:first-child { margin-top: 0; }
+    }
+
+    h3 { font-size: var(--v-fs-lg); margin-top: var(--v-space-6); }
+
+    ul, ol { margin-bottom: var(--v-space-5); }
+    li { margin-bottom: var(--v-space-2); }
+  }
+
+  &__updated {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--v-space-2);
+    padding: 6px 12px;
+    margin-bottom: var(--v-space-6);
+    border-radius: var(--v-radius-pill);
+    background: var(--v-bg-sunken);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-muted);
+  }
+}
+
+// ------------------------------------------------------------ archive head
+.v-archive-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--v-space-5);
+  padding-block: var(--v-space-6);
+
+  &__count {
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+  }
+}
+
+.v-filter-rail {
+  display: flex;
+  gap: var(--v-space-3);
+  padding-block: var(--v-space-4);
+  border-block: 1px solid var(--v-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+  > * { flex: 0 0 auto; }
+}
+
+// -------------------------------------------------------------- expertise
+.v-expertise-grid {
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.v-process {
+  counter-reset: step;
+  display: grid;
+  gap: var(--v-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+  &__step {
+    position: relative;
+    padding: var(--v-space-6) var(--v-space-5) var(--v-space-5);
+    border-radius: var(--v-radius-lg);
+    background: var(--v-surface);
+    border: 1px solid var(--v-border);
+
+    &::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      top: var(--v-space-4);
+      inset-inline-end: var(--v-space-5);
+      font-family: var(--v-font-serif);
+      font-size: 2rem;
+      font-weight: 650;
+      line-height: 1;
+      color: var(--v-border-strong);
+    }
+
+    h3 { font-size: var(--v-fs-lg); margin-bottom: var(--v-space-2); max-width: 14ch; }
+    p  { margin: 0; font-size: .95rem; color: var(--v-text-muted); }
+  }
+}
+
+// ---------------------------------------------------------------- contact
+.v-contact {
+  display: grid;
+  gap: var(--v-space-7);
+  grid-template-columns: 1fr;
+  padding-block: var(--v-section-y);
+
+  @media (min-width: 992px) { grid-template-columns: 1fr 380px; gap: var(--v-space-9); }
+
+  &__panel {
+    align-self: start;
+    padding: var(--v-space-6);
+    border-radius: var(--v-radius-lg);
+    background: var(--v-bg-subtle);
+    border: 1px solid var(--v-border);
+
+    dl { margin: 0; }
+    dt {
+      font-size: var(--v-fs-xs);
+      font-weight: 800;
+      letter-spacing: var(--v-tracking-caps);
+      text-transform: uppercase;
+      color: var(--v-text-subtle);
+      margin-top: var(--v-space-5);
+
+      &:first-child { margin-top: 0; }
+    }
+    dd { margin: 6px 0 0; }
+  }
+}
+
+// -------------------------------------------------------------------- 404
+.v-404 {
+  text-align: center;
+  padding-block: var(--v-space-11);
+
+  &__code {
+    font-family: var(--v-font-serif);
+    font-size: clamp(5rem, 3rem + 12vw, 10rem);
+    line-height: .9;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, var(--v-accent), var(--v-info));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: var(--v-space-5);
+  }
+}
+
+// -------------------------------------------------------- research listing
+.v-study {
+  display: grid;
+  gap: var(--v-space-4);
+  grid-template-columns: 1fr;
+  padding: var(--v-space-5) 0;
+  border-bottom: 1px solid var(--v-border);
+
+  @media (min-width: 768px) { grid-template-columns: 130px minmax(0, 1fr); align-items: start; }
+
+  &__date {
+    font-size: var(--v-fs-sm);
+    font-weight: 650;
+    color: var(--v-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__title {
+    margin: 0 0 var(--v-space-2);
+    font-size: var(--v-fs-lg);
+    line-height: 1.35;
+
+    a { color: var(--v-text); text-decoration: none; }
+    a:hover { color: var(--v-accent-text); }
+  }
+
+  &__journal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v-space-3);
+    font-size: var(--v-fs-sm);
+    color: var(--v-text-subtle);
+  }
+}

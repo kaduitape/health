@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="photo gut">
+  <defs>
+    <linearGradient id="bgphotogut" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a2230"/>
+      <stop offset="1" stop-color="#a8324a"/>
+    </linearGradient>
+    <filter id="softphotogut" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="83"/>
+    </filter>
+    <linearGradient id="lightphotogut" x1="0.15" y1="1" x2="0.85" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grainphotogut">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bgphotogut)"/>
+  <g filter="url(#softphotogut)"><circle cx="586" cy="171" r="214" fill="#e07a5f" opacity="0.45"/><circle cx="610" cy="415" r="505" fill="#f0c98d" opacity="0.67"/><circle cx="846" cy="280" r="210" fill="#4a2230" opacity="0.59"/><circle cx="749" cy="455" r="261" fill="#a8324a" opacity="0.50"/><circle cx="740" cy="148" r="201" fill="#e07a5f" opacity="0.65"/><circle cx="705" cy="402" r="374" fill="#f0c98d" opacity="0.31"/></g>
+  <rect width="1200" height="750" fill="url(#lightphotogut)"/>
+  
+  <rect width="1200" height="750" filter="url(#grainphotogut)" opacity=".14" style="mix-blend-mode:overlay"/>
+</svg>

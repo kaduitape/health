@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="DO">
+  <defs>
+    <linearGradient id="aavatardaniel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7a5f"/>
+      <stop offset="1" stop-color="#08302f"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#aavatardaniel)"/>
+  <circle cx="96" cy="74" r="34" fill="rgba(255,255,255,.22)"/>
+  <path d="M28 192c0-37.6 30.4-68 68-68s68 30.4 68 68z" fill="rgba(255,255,255,.22)"/>
+  <text x="96" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="62" font-weight="600" fill="rgba(255,255,255,.95)">DO</text>
+</svg>

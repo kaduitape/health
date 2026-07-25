@@ -1,0 +1,97 @@
+// =============================================================================
+// Vitalis Health — main stylesheet entry
+//
+// Build:  npm run build:css   (dart-sass, --load-path=node_modules)
+// Output: assets/css/main.css  (+ .min.css and a critical subset)
+//
+// We deliberately import only the parts of Bootstrap 5 we actually use —
+// the grid, containers and the utility API. Reboot and the component library
+// are replaced by this theme's own design system, which keeps the shipped
+// CSS around a tenth of full Bootstrap and protects the performance budget.
+// =============================================================================
+
+// ----------------------------------------------------------- Bootstrap config
+// Overrides must come before Bootstrap's variables so its `!default`s pick
+// these up.
+$grid-gutter-width: 1.75rem;
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-smooth-scroll: false; // handled by our own reset + reduced-motion query
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1180px,
+  xxl: 1240px,
+);
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Ship only the utility groups the templates actually reference. Bootstrap's
+// full utility API emits ~2,000 selectors; this subset keeps it under 300 and
+// removes everything the design system already owns (colour, borders, type).
+$utilities: map-get-multiple(
+  $utilities,
+  (
+    "display",
+    "order",
+    "flex",
+    "flex-direction",
+    "flex-grow",
+    "flex-shrink",
+    "flex-wrap",
+    "justify-content",
+    "align-items",
+    "align-self",
+    "gap",
+    "margin",
+    "margin-x",
+    "margin-y",
+    "margin-top",
+    "margin-end",
+    "margin-bottom",
+    "margin-start",
+    "padding",
+    "padding-x",
+    "padding-y",
+    "padding-top",
+    "padding-bottom",
+    "text-align",
+    "width",
+    "height",
+    "position",
+    "overflow",
+    "visibility"
+  )
+);
+
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/helpers/ratio";
+@import "bootstrap/scss/helpers/stretched-link";
+@import "bootstrap/scss/utilities/api";
+
+// -------------------------------------------------------------- design system
+@import "abstracts/tokens";
+@import "abstracts/mixins";
+
+@import "base/reset";
+@import "base/typography";
+@import "base/utilities";
+
+@import "layout/layout";
+
+@import "components/header";
+@import "components/buttons";
+@import "components/cards";
+@import "components/hero";
+@import "components/article";
+@import "components/review";
+@import "components/forms";
+
+@import "pages/pages";

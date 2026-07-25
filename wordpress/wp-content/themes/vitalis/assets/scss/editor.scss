@@ -1,0 +1,59 @@
+// =============================================================================
+// Block editor styles — the editor canvas mirrors the front-end article body
+// so writers see the real reading rhythm while drafting.
+// =============================================================================
+
+@import "abstracts/tokens";
+@import "abstracts/mixins";
+
+.editor-styles-wrapper {
+  background: var(--v-bg);
+  color: var(--v-text);
+  font-family: var(--v-font-sans);
+
+  .wp-block {
+    max-width: var(--v-measure);
+  }
+
+  .wp-block[data-align="wide"],
+  .wp-block[data-align="full"] {
+    max-width: none;
+  }
+
+  .editor-post-title__input,
+  h1, h2, h3, h4 {
+    font-family: var(--v-font-serif);
+    letter-spacing: var(--v-tracking-tight);
+    color: var(--v-text);
+  }
+
+  .editor-post-title__input { font-size: var(--v-fs-4xl); line-height: 1.1; }
+
+  p, li {
+    font-size: 1.1875rem;
+    line-height: var(--v-lh-relaxed);
+  }
+
+  h2 { font-size: var(--v-fs-2xl); margin-top: var(--v-space-8); }
+  h3 { font-size: var(--v-fs-xl); margin-top: var(--v-space-6); }
+
+  blockquote {
+    border-inline-start: 3px solid var(--v-accent);
+    padding-inline-start: var(--v-space-5);
+    font-family: var(--v-font-serif);
+    font-size: var(--v-fs-xl);
+  }
+
+  a { color: var(--v-accent-text); }
+
+  // Mirror the front-end helper boxes so editors can preview them.
+  .v-summary-box,
+  .v-key-takeaways,
+  .v-callout {
+    border-radius: var(--v-radius-lg);
+    padding: var(--v-space-5);
+  }
+
+  .v-summary-box { background: var(--v-accent-soft); }
+  .v-callout { background: var(--v-info-soft); border-inline-start: 4px solid var(--v-info); }
+}
