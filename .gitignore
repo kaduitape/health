@@ -14,3 +14,6 @@ Thumbs.db
 
 # Build scratch
 *.log
+
+# Derived preview build (npm run build:standalone)
+dist-preview/

@@ -2,7 +2,7 @@
   "name": "vitalis-health",
   "version": "1.0.0",
   "private": true,
-  "description": "Vitalis Health — enterprise WordPress theme and static prototypes for an evidence-based health, nutrition and supplements publication.",
+  "description": "Vitalis Health \u2014 enterprise WordPress theme and static prototypes for an evidence-based health, nutrition and supplements publication.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "npm run build:css && npm run build:static",
@@ -14,7 +14,8 @@
     "build:static": "node tools/build.js",
     "watch:css": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --watch wordpress/wp-content/themes/vitalis/assets/scss/main.scss:wordpress/wp-content/themes/vitalis/assets/css/main.css",
     "serve": "node tools/serve.js",
-    "lint:php": "find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l"
+    "lint:php": "find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "build:standalone": "node tools/build-standalone.js"
   },
   "repository": {
     "type": "git",
